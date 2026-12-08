@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RingTail</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ÜST BİLGİ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#anasayfa" class="logo">
+        <img src="images/logo.png" alt="RingTail logosu">
+      </a>
+      <div class="header-buttons">
+        <a href="#kaydol" class="btn btn-outline">Kaydolun</a>
+        <a href="#giris-yap" class="btn btn-dark">Giriş Yap</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= ANA SAYFA ================= -->
+  <div class="page" id="anasayfa" data-title="Ana Sayfa">
+  <!-- HERO -->
+  <section class="hero">
+    <nav class="container main-nav">
+      <ul>
+        <li><a href="#anasayfa">Ana Sayfa</a></li>
+        <li><a href="#destek">Destek</a></li>
+        <li><a href="#gonderilerim">Gönderilerim</a></li>
+        <li><a href="#kargo-takip">Kargo Takip</a></li>
+      </ul>
+    </nav>
+
+    <div class="container hero-content">
+      <h1>Uluslararası Dağıtımlar<br>Artık Çok Kolay</h1>
+      <p>İster bir hediye, ister bir sürpriz ya da uzun süredir beklenen bir teslimat olsun, gönderimde hızlı ve güvenilir hizmetin keyfini çıkarın. Sorunsuz bir deneyim için bizimle gönderin!</p>
+    </div>
+  </section>
+
+  <!-- HIZLI FİYAT TEKLİFİ -->
+  <section class="quote">
+    <div class="quote-box">
+      <h2>Hızlı Fiyat Teklifi Alın</h2>
+      <form class="quote-form">
+        <label class="select-wrap">
+          <span class="sr-only">Gönderi çıkış yeri</span>
+          <select name="cikis">
+            <option selected>Türkiye</option>
+            <option>Bulgaristan</option>
+            <option>Almanya</option>
+            <option>Fransa</option>
+          </select>
+        </label>
+        <label class="select-wrap">
+          <span class="sr-only">Gönderi varış yeri</span>
+          <select name="varis">
+            <option value="" selected disabled>Ülke Seç</option>
+            <option>Bulgaristan</option>
+            <option>Almanya</option>
+            <option>Fransa</option>
+          </select>
+        </label>
+      </form>
+    </div>
+  </section>
+
+  <!-- ADIMLAR -->
+  <section class="steps container">
+    <h2 class="section-title">Şimdi göndermeye hazır mısınız?</h2>
+    <div class="cards">
+      <article class="card">
+        <span class="card-number">1</span>
+        <h3>Gönderim oluştur</h3>
+        <p>Gönderinizi çevrimiçi veya telefonla oluşturmaya başlayın.</p>
+      </article>
+      <article class="card">
+        <span class="card-number">2</span>
+        <h3>Gönderinizi paketleyin</h3>
+        <p>Ürünlerinizi güvenli bir şekilde paketleyin ve talimatlarımıza uygun olduğundan emin olun.</p>
+      </article>
+      <article class="card">
+        <span class="card-number">3</span>
+        <h3>Yayınlanma Noktasına Bırakma / Kurye Çağırma</h3>
+        <p>Gönderinizi bir Hizmet Noktasına bırakın veya kurye ile alımı planlayın.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- KARGO TAKİP -->
+  <section class="tracking">
+    <div class="container tracking-inner">
+      <h2>Gönderiminizle ilgili sürelerim devam edecek mi?</h2>
+      <p>Son durum bilgileri için 10 haneli RingTail takip numaranızı girin.</p>
+      <form class="tracking-form" id="ana-takip-form">
+        <label for="takip-no" class="sr-only">Takip numarası</label>
+        <input type="text" id="takip-no" name="takip" placeholder="Örnek: 123456789" inputmode="numeric" maxlength="10">
+        <button type="submit" aria-label="Ara">
+          <svg width="28" height="29" viewBox="0 0 28 29" fill="none" aria-hidden="true">
+            <circle cx="11.35" cy="11.35" r="9.35" stroke="#2B523D" stroke-width="4"/>
+            <path d="M18.5 18.2 L26 26.4" stroke="#2B523D" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- SÜRDÜRÜLEBİLİRLİK -->
+  <section class="sustainability">
+    <h2>Daha sürdürülebilir gönderim için basit bir yol</h2>
+    <p>Sürdürülebilirlik artık hem gezegen hem de günlük seçimlerimiz için çok daha önemli. RingTail Yeşil Adım yaklaşımıyla, şehir içi ve bölgesel teslimatlarda rota optimizasyonu, düşük emisyonlu araçlar ve çevre dostu operasyon çözümleri kullanarak gönderilerinizden kaynaklanan karbon ayak izini azaltmanıza yardımcı oluyoruz.</p>
+    <p>Tekrar kullanılabilir ambalaj alternatifleri, akıllı rota planlama ve atık azaltıcı operasyon süreçlerimiz sayesinde geleneksel taşımacılığa daha temiz ve verimli bir seçenek sunuyoruz. RingTail ile her teslimatta gezegen için olumlu bir etki yaratmak çok kolay.</p>
+  </section>
+
+  <!-- ALT BİLGİ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <img src="images/logo-siyah-beyaz.png" alt="RingTail" class="footer-logo">
+      <p>2026 © RingTail. Tüm hakları saklıdır.</p>
+    </div>
+  </footer>
+  </div>
+  <!-- ================= DESTEK ================= -->
+  <div class="page" id="destek" data-title="Destek">
+  <!-- MENÜ -->
+  <nav class="container main-nav">
+    <ul>
+        <li><a href="#anasayfa">Ana Sayfa</a></li>
+        <li><a href="#destek">Destek</a></li>
+        <li><a href="#gonderilerim">Gönderilerim</a></li>
+        <li><a href="#kargo-takip">Kargo Takip</a></li>
+    </ul>
+  </nav>
+
+  <main class="container page-main">
+    <h1 class="page-title">Destek</h1>
+
+    <section class="support-card">
+      <h2>Genel içerik</h2>
+      <ul class="support-list">
+        <li>
+          <svg class="icon" width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M795-120q-116 0-236.5-56T335-335Q232-438 176-558.5T120-795q0-19.29 12.86-32.14Q145.71-840 165-840h140q14 0 24 10t14 25l26.93 125.64Q372-665 369.5-653.5t-10.73 19.73L259-533q26 44 55 82t64 72q37 38 78 69.5t86 55.5l95-98q10-11 23.15-15 13.15-4 25.85-2l119 26q15 4 25 16.04 10 12.05 10 26.96v135q0 19.29-12.86 32.14Q814.29-120 795-120ZM229-588l81-82-23-110H180q2 42 13.5 88.5T229-588Zm369 363q41 19 89 31t93 14v-107l-103-21-79 83ZM229-588Zm369 363Z"/></svg>
+          <a href="tel:4440040">444 00 40</a>
+        </li>
+        <li class="support-hours">
+          <svg class="icon" width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M180-630h600v-130H180v130Zm0 0v-130 130Zm0 550q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-60h65v60h340v-60h65v60h65q24 0 42 18t18 42v307q-14.17-7.29-29.08-12.14Q796-470 780-473v-97H180v430h319q6 17 14 31.5T532-80H180Zm417.5-15.5Q542-151 542-229t55.5-133.5Q653-418 731-418t133.5 55.5Q920-307 920-229T864.5-95.5Q809-40 731-40T597.5-95.5ZM789.24-128 817-156l-75-75v-112h-39v126l86.24 89Z"/></svg>
+          <div class="hours">
+            <span>PTS - CUM</span><span>08:00 - 20:00</span>
+            <span>CTS - PAZ</span><span>Kapalı</span>
+          </div>
+        </li>
+        <li>
+          <svg class="icon" width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M450-280H280q-83 0-141.5-58.5T80-480q0-83 58.5-141.5T280-680h170v60H280q-58.33 0-99.17 40.76-40.83 40.77-40.83 99Q140-422 180.83-381q40.84 41 99.17 41h170v60ZM325-450v-60h310v60H325Zm185 170v-60h170q58.33 0 99.17-40.76 40.83-40.77 40.83-99Q820-538 779.17-579q-40.84-41-99.17-41H510v-60h170q83 0 141.5 58.5T880-480q0 83-58.5 141.5T680-280H510Z"/></svg>
+          <a href="#anasayfa">https://www.ringtail.com</a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="support-card">
+      <h2>Teknik destek</h2>
+      <ul class="support-list">
+        <li>
+          <svg class="icon" width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M140-160q-24 0-42-18t-18-42v-520q0-24 18-42t42-18h680q24 0 42 18t18 42v520q0 24-18 42t-42 18H140Zm340-302L140-685v465h680v-465L480-462Zm0-60 336-218H145l335 218ZM140-685v-55 520-465Z"/></svg>
+          <a href="mailto:iletisimringtail@gmail.com">iletisimringtail@gmail.com</a>
+        </li>
+        <li>
+          <svg class="icon" width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M795-120q-116 0-236.5-56T335-335Q232-438 176-558.5T120-795q0-19.29 12.86-32.14Q145.71-840 165-840h140q14 0 24 10t14 25l26.93 125.64Q372-665 369.5-653.5t-10.73 19.73L259-533q26 44 55 82t64 72q37 38 78 69.5t86 55.5l95-98q10-11 23.15-15 13.15-4 25.85-2l119 26q15 4 25 16.04 10 12.05 10 26.96v135q0 19.29-12.86 32.14Q814.29-120 795-120ZM229-588l81-82-23-110H180q2 42 13.5 88.5T229-588Zm369 363q41 19 89 31t93 14v-107l-103-21-79 83ZM229-588Zm369 363Z"/></svg>
+          <a href="tel:+902124781122">+90 212 478 11 22</a>
+        </li>
+        <li class="support-hours">
+          <svg class="icon" width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M180-630h600v-130H180v130Zm0 0v-130 130Zm0 550q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-60h65v60h340v-60h65v60h65q24 0 42 18t18 42v307q-14.17-7.29-29.08-12.14Q796-470 780-473v-97H180v430h319q6 17 14 31.5T532-80H180Zm417.5-15.5Q542-151 542-229t55.5-133.5Q653-418 731-418t133.5 55.5Q920-307 920-229T864.5-95.5Q809-40 731-40T597.5-95.5ZM789.24-128 817-156l-75-75v-112h-39v126l86.24 89Z"/></svg>
+          <div class="hours">
+            <span>PTS - CUM</span><span>08:00 - 17:00</span>
+            <span>CTS - PAZ</span><span>Kapalı</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- ALT BİLGİ -->
+  <footer class="simple-footer">
+    <p>2026 © RingTail. Tüm hakları saklıdır.</p>
+  </footer>
+  </div>
+  <!-- ================= GÖNDERILERIM ================= -->
+  <div class="page" id="gonderilerim" data-title="Gönderilerim">
+  <!-- MENÜ -->
+  <nav class="container main-nav">
+    <ul>
+        <li><a href="#anasayfa">Ana Sayfa</a></li>
+        <li><a href="#destek">Destek</a></li>
+        <li><a href="#gonderilerim">Gönderilerim</a></li>
+        <li><a href="#kargo-takip">Kargo Takip</a></li>
+    </ul>
+  </nav>
+
+  <main class="container page-main">
+    <h1 class="page-title">Gönderilerim</h1>
+
+    <section class="panel panel--center">
+      <svg class="panel-icon" width="164" height="164" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M201-120q-50 0-85-35t-35-85q0-50 35-85t85-35h560q50 0 85 35t35 85q0 50-35 85t-85 35H201Zm0-60h560q25.5 0 42.75-17.5T821-240q0-25-17.25-42.5T761-300H201q-25.5 0-42.75 17.5T141-240q0 25 17.25 42.5T201-180Zm190-260q-12.75 0-21.37-8.63Q361-457.25 361-470v-340q0-12.75 8.63-21.38Q378.25-840 391-840h340q12.75 0 21.38 8.62Q761-822.75 761-810v340q0 12.75-8.62 21.37Q743.75-440 731-440H391Zm30-60h280v-280H421v280ZM79-530v-60h221v60H79Zm401-120h162v-60H480v60Zm-319 0h147v-60H161v60Zm260 150v-280 280Z"/></svg>
+      <h2>Tüm gönderilerinizi tek bir yerde tutun</h2>
+      <p>Önceki gönderilerinizi görüntülemek, taslak gönderileri kaydetmek, daha hızlı takip etmek ve daha sorunsuz bir ödeme sürecinin keyfini çıkarmak için kaydolun</p>
+      <a href="#kaydol" class="btn btn-outline">Kaydolun</a>
+    </section>
+  </main>
+
+  <!-- ALT BİLGİ -->
+  <footer class="simple-footer">
+    <p>2026 © RingTail. Tüm hakları saklıdır.</p>
+  </footer>
+  </div>
+  <!-- ================= KARGO TAKIP ================= -->
+  <div class="page" id="kargo-takip" data-title="Kargo Takip">
+  <!-- MENÜ -->
+  <nav class="container main-nav">
+    <ul>
+        <li><a href="#anasayfa">Ana Sayfa</a></li>
+        <li><a href="#destek">Destek</a></li>
+        <li><a href="#gonderilerim">Gönderilerim</a></li>
+        <li><a href="#kargo-takip">Kargo Takip</a></li>
+    </ul>
+  </nav>
+
+  <main class="container page-main">
+    <h1 class="page-title">Kargoyu takip et</h1>
+
+    <section class="panel panel--track">
+      <form class="tracking-form tracking-form--left" id="takip-form">
+        <label for="takip-no-2" class="sr-only">Takip numarası</label>
+        <input type="text" id="takip-no-2" name="takip" placeholder="Örnek: 1234567890" inputmode="numeric" maxlength="10" autocomplete="off">
+        <button type="submit" aria-label="Ara">
+          <svg width="28" height="29" viewBox="0 0 28 29" fill="none" aria-hidden="true">
+            <circle cx="11.35" cy="11.35" r="9.35" stroke="#2B523D" stroke-width="4"/>
+            <path d="M18.5 18.2 L26 26.4" stroke="#2B523D" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </form>
+      <p class="track-note">RingTail takip numarası yalnızca 10 hanelidir. Örneğin: 1234567890</p>
+      <div class="track-result" id="takip-sonuc" role="status"></div>
+    </section>
+  </main>
+
+  <!-- ALT BİLGİ -->
+  <footer class="simple-footer">
+    <p>2026 © RingTail. Tüm hakları saklıdır.</p>
+  </footer>
+  </div>
+  <!-- ================= KAYDOL ================= -->
+  <div class="page" id="kaydol" data-title="Kaydol">
+  <!-- KAYIT PENCERESİ -->
+  <main class="auth-page">
+    <nav class="container main-nav">
+      <ul>
+        <li><a href="#anasayfa">Ana Sayfa</a></li>
+        <li><a href="#destek">Destek</a></li>
+        <li><a href="#gonderilerim">Gönderilerim</a></li>
+        <li><a href="#kargo-takip">Kargo Takip</a></li>
+      </ul>
+    </nav>
+
+    <section class="auth-card auth-card--wide" aria-labelledby="kaydol-baslik">
+      <a href="#anasayfa" class="auth-close" aria-label="Kapat"></a>
+
+      <h1 id="kaydol-baslik">RingTail Profilinizi Oluşturun</h1>
+      <p class="auth-switch">Zaten kullanıcı profiliniz var mı? <a href="#giris-yap">Giriş yapın</a></p>
+
+      <form class="auth-form" id="kaydol-form">
+        <label class="field field--full field--select">
+          <span>Ülke veya Bölge</span>
+          <select name="ulke" required>
+            <option selected>Türkiye</option>
+            <option>Bulgaristan</option>
+            <option>Almanya</option>
+            <option>Fransa</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>İsim</span>
+          <input type="text" name="isim" placeholder="İsim" autocomplete="given-name" required>
+        </label>
+
+        <label class="field">
+          <span>Soyadı</span>
+          <input type="text" name="soyadi" placeholder="Soyadı" autocomplete="family-name" required>
+        </label>
+
+        <label class="field field--full">
+          <span>E-posta adresi</span>
+          <input type="email" name="eposta" placeholder="ornek@mail.com" autocomplete="email" required>
+        </label>
+
+        <label class="field field--select">
+          <span>Telefon Türü</span>
+          <select name="telefon-turu">
+            <option>Cep telefonu</option>
+            <option>Ev telefonu</option>
+            <option>İş telefonu</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Telefon No</span>
+          <input type="tel" name="telefon" placeholder="Telefon no" autocomplete="tel" required>
+        </label>
+
+        <label class="field field--full">
+          <span>Şifre</span>
+          <input type="password" name="sifre" placeholder="Şifre" autocomplete="new-password" minlength="6" required>
+        </label>
+
+        <button type="submit" class="auth-submit">Kaydol</button>
+        <p class="auth-message" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- ALT BİLGİ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <img src="images/logo-siyah-beyaz.png" alt="RingTail" class="footer-logo">
+      <p>2026 © RingTail. Tüm hakları saklıdır.</p>
+    </div>
+  </footer>
+  </div>
+  <!-- ================= GIRIŞ YAP ================= -->
+  <div class="page" id="giris-yap" data-title="Giriş Yap">
+  <!-- GİRİŞ PENCERESİ -->
+  <main class="auth-page">
+    <nav class="container main-nav">
+      <ul>
+        <li><a href="#anasayfa">Ana Sayfa</a></li>
+        <li><a href="#destek">Destek</a></li>
+        <li><a href="#gonderilerim">Gönderilerim</a></li>
+        <li><a href="#kargo-takip">Kargo Takip</a></li>
+      </ul>
+    </nav>
+
+    <section class="auth-card" aria-labelledby="giris-baslik">
+      <a href="#anasayfa" class="auth-close" aria-label="Kapat"></a>
+
+      <h1 id="giris-baslik">RingTail'a hoş geldiniz.</h1>
+      <p class="auth-switch">Kullanıcı profiliniz yok mu? <a href="#kaydol">Kaydolun</a></p>
+
+      <form class="auth-form auth-form--single" id="giris-form">
+        <label class="field field--full">
+          <span>E-posta adresi veya telefon numarası</span>
+          <input type="text" name="kullanici" placeholder="E-posta adresi veya telefon numarası" autocomplete="username" required>
+        </label>
+
+        <label class="field field--full">
+          <span>Şifre</span>
+          <input type="password" name="sifre" placeholder="Şifre" autocomplete="current-password" required>
+        </label>
+
+        <label class="remember">
+          <input type="checkbox" name="hatirla">
+          <span class="remember-box" aria-hidden="true"></span>
+          Beni hatırla
+        </label>
+
+        <button type="submit" class="auth-submit">Giriş Yap</button>
+        <p class="auth-message" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- ALT BİLGİ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <img src="images/logo-siyah-beyaz.png" alt="RingTail" class="footer-logo">
+      <p>2026 © RingTail. Tüm hakları saklıdır.</p>
+    </div>
+  </footer>
+  </div>
+
+  <script>
+    /* ---------- SAYFA GEÇİŞLERİ ---------- */
+    var sayfalar = document.querySelectorAll('.page');
+
+    function sayfaGoster() {
+      var id = location.hash.replace('#', '') || 'anasayfa';
+      if (!document.getElementById(id)) { id = 'anasayfa'; }
+
+      sayfalar.forEach(function (s) { s.hidden = (s.id !== id); });
+
+      var aktif = document.getElementById(id);
+      document.body.classList.toggle('inner-page', id !== 'anasayfa');
+      document.title = 'RingTail | ' + aktif.dataset.title;
+
+      document.querySelectorAll('.main-nav a').forEach(function (a) {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+      });
+      window.scrollTo(0, 0);
+    }
+
+    window.addEventListener('hashchange', sayfaGoster);
+    sayfaGoster();
+
+    /* ---------- KARGO TAKİP ---------- */
+    var takipInput = document.getElementById('takip-no-2');
+    var sonuc = document.getElementById('takip-sonuc');
+
+    function sorgula() {
+      var no = takipInput.value.trim();
+      if (!/^\d{10}$/.test(no)) {
+        sonuc.className = 'track-result is-error';
+        sonuc.textContent = 'Lütfen 10 haneli geçerli bir takip numarası girin.';
+        return;
+      }
+      sonuc.className = 'track-result is-ok';
+      sonuc.innerHTML =
+        '<strong>Takip No: ' + no + '</strong>' +
+        '<ol class="track-steps">' +
+          '<li class="done">Gönderi oluşturuldu</li>' +
+          '<li class="done">Kurye teslim aldı</li>' +
+          '<li class="current">Transfer merkezinde</li>' +
+          '<li>Dağıtımda</li>' +
+          '<li>Teslim edildi</li>' +
+        '</ol>';
+    }
+
+    document.getElementById('takip-form').addEventListener('submit', function (e) {
+      e.preventDefault(); sorgula();
+    });
+
+    // Ana sayfadaki takip kutusu → Kargo Takip sayfası
+    document.getElementById('ana-takip-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      takipInput.value = document.getElementById('takip-no').value;
+      location.hash = '#kargo-takip';
+      sorgula();
+    });
+
+    /* ---------- KAYDOL ---------- */
+    document.getElementById('kaydol-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var isim = this.isim.value.trim();
+      this.querySelector('.auth-message').textContent = 'Teşekkürler ' + isim + ', RingTail profiliniz oluşturuldu!';
+      this.reset();
+    });
+
+    /* ---------- GİRİŞ YAP ---------- */
+    document.getElementById('giris-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var form = this;
+      form.querySelector('.auth-message').textContent = 'Giriş başarılı! Ana sayfaya yönlendiriliyorsunuz...';
+      setTimeout(function () {
+        form.reset();
+        form.querySelector('.auth-message').textContent = '';
+        location.hash = '#anasayfa';
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
