@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>Destek | RingTail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.panel h3 { padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid rgba(238,241,211,.25); }
+.info { list-style: none; display: grid; gap: 14px; }
+.info li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; }
+.info svg { color: var(--lime); margin-top: 2px; }
+.faq { margin-top: 60px; }
+.faq details { background: var(--white); border-radius: 14px; padding: 0 22px; margin-top: 12px; }
+.faq summary { cursor: pointer; list-style: none; padding: 20px 0; font-weight: 600; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::after { content: "+"; font-size: 24px; line-height: 1; }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { padding-bottom: 20px; opacity: .85; }
+.contact { margin-top: 60px; }
+.contact form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; }
+.contact .full { grid-column: 1 / -1; }
+.sent { text-align: center; padding: 30px 0; }
+@media (max-width: 768px) { .cols, .contact form { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-page="destek">
+<header id="site-header"></header>
+<main class="wrap">
+  <div class="page-head"><h1>Destek</h1><p class="lead">Size nasıl yardımcı olabiliriz?</p></div>
+  <div class="cols">
+    <section class="panel on-dark"><h3>Genel iletişim</h3>
+      <ul class="info" id="info1"></ul></section>
+    <section class="panel on-dark"><h3>Teknik destek</h3>
+      <ul class="info" id="info2"></ul></section>
+  </div>
+
+  <section class="faq"><h2>Sık sorulan sorular</h2><div id="faq"></div></section>
+
+  <section class="contact"><h2>Bize yazın</h2>
+    <div class="panel on-dark" style="margin-top:20px" id="box">
+      <form id="cf" novalidate>
+        <label class="field"><span>Ad Soyad</span><input class="input" name="ad" autocomplete="name"></label>
+        <label class="field"><span>E-posta</span><input class="input" name="mail" type="email" autocomplete="email"></label>
+        <label class="field"><span>Takip numarası (varsa)</span><input class="input" name="no" inputmode="numeric" maxlength="10"></label>
+        <label class="field"><span>Konu</span><select class="input" name="konu"><option value="">Konu seçin</option><option>Gönderi durumu</option><option>Fiyat ve ödeme</option><option>Hasar ve kayıp</option><option>Gümrük işlemleri</option><option>Diğer</option></select></label>
+        <label class="field full"><span>Mesajınız</span><textarea class="input" name="msg"></textarea></label>
+        <p class="err full" id="cerr" aria-live="polite"></p>
+        <div class="full"><button class="btn btn-lime">Gönder</button></div>
+      </form>
+    </div>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+<script src="js/app.js"></script>
+<script>
+{
+  const I = {
+    phone: "M224,154.8l-47.09-21.11-.18-.08a19.94,19.94,0,0,0-19,1.75,13.08,13.08,0,0,0-1.12.84l-22.31,19c-13-7.05-26.43-20.37-33.49-33.21l19.06-22.66a11.76,11.76,0,0,0,.85-1.15,20,20,0,0,0,1.66-18.83,1.42,1.42,0,0,1-.08-.18L101.2,32A20.06,20.06,0,0,0,80.42,20.15,60.27,60.27,0,0,0,28,80c0,81.61,66.39,148,148,148a60.27,60.27,0,0,0,59.85-52.42A20.06,20.06,0,0,0,224,154.8ZM176,204A124.15,124.15,0,0,1,52,80,36.29,36.29,0,0,1,80.48,44.46l18.82,42L80.14,109.28a12,12,0,0,0-.86,1.16A20,20,0,0,0,78,130.08c9.42,19.28,28.830,38.56,48.31,48A20,20,0,0,0,146,176.63a11.63,11.63,0,0,0,1.11-.85l22.43-19.07,42,18.81A36.29,36.29,0,0,1,176,204Z",
+    mail: "M224,44H32A12,12,0,0,0,20,56V192a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V56A12,12,0,0,0,224,44ZM193.15,68,128,127.72,62.85,68ZM44,188V83.28l75.89,69.57a12,12,0,0,0,16.22,0L212,83.28V188Z",
+    clock: "M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm0,192a84,84,0,1,1,84-84A84.09,84.09,0,0,1,128,212Zm68-84a12,12,0,0,1-12,12H128a12,12,0,0,1-12-12V72a12,12,0,0,1,24,0v44h44A12,12,0,0,1,196,128Z" };
+  const li = (i, t) => `<li><svg width="22" height="22" viewBox="0 0 256 256" fill="currentColor"><path d="${I[i]}"/></svg><span>${t}</span></li>`;
+  document.getElementById("info1").innerHTML = li("phone", "444 00 40") + li("mail", "destek@ringtail.com") + li("clock", "Pazartesi – Cuma: 08:00 – 20:00<br>Cumartesi – Pazar: Kapalı");
+  document.getElementById("info2").innerHTML = li("phone", "+90 212 478 11 22") + li("mail", "teknik@ringtail.com") + li("clock", "Pazartesi – Cuma: 08:00 – 17:00<br>Cumartesi – Pazar: Kapalı");
+  const FAQ = [
+    ["Takip numaram kaç haneli?", "RingTail takip numaraları 10 hanelidir. Gönderi oluşturduğunuzda numaranız ekranda gösterilir ve Gönderilerim sayfasına eklenir."],
+    ["Gönderim ücreti nasıl hesaplanıyor?", "Ücret; varış ülkesinin bölgesine, paket tipine, ağırlığa ve seçtiğiniz hizmete (Ekonomi, Standart, Ekspres) göre hesaplanır. Ana sayfadaki formdan anında teklif alabilirsiniz."],
+    ["Hangi ürünleri gönderemem?", "Yanıcı, patlayıcı ve tehlikeli maddeler, nakit para, canlı hayvanlar ve varış ülkesinin yasakladığı ürünler gönderilemez."],
+    ["Gümrük işlemleri ne kadar sürer?", "Avrupa ülkelerinde genellikle 1–2 iş günü, diğer bölgelerde 2–4 iş günü sürer. Beyan edilen değerin doğru girilmesi süreyi kısaltır."],
+    ["Paketimi kurye alabilir mi?", "Evet. Gönderi oluştururken Hizmet adımında “Kurye adresimden alsın” seçeneğini işaretleyin; ek ücreti ₺50’dir."]];
+  document.getElementById("faq").innerHTML = FAQ.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+
+  const f = document.getElementById("cf"), err = document.getElementById("cerr");
+  f.querySelectorAll(".input").forEach(i => i.addEventListener("input", () => i.classList.remove("invalid")));
+  f.no.addEventListener("input", () => f.no.value = f.no.value.replace(/\D/g, "").slice(0, 10));
+  f.addEventListener("submit", e => {
+    e.preventDefault(); err.textContent = "";
+    const bad = (el, m) => { el.classList.add("invalid"); el.focus(); err.textContent = m; };
+    if (f.ad.value.trim().length < 3) return bad(f.ad, "Adınızı ve soyadınızı girin.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.mail.value.trim())) return bad(f.mail, "Geçerli bir e-posta adresi girin.");
+    if (f.no.value && f.no.value.length !== 10) return bad(f.no, "Takip numarası 10 haneli olmalıdır.");
+    if (!f.konu.value) return bad(f.konu, "Bir konu seçin.");
+    if (f.msg.value.trim().length < 10) return bad(f.msg, "Mesajınızı biraz daha açık yazın.");
+    document.getElementById("box").innerHTML = `<div class="sent">${RT.icon("check", 44)}<h3 style="margin-top:10px">Mesajınız alındı</h3><p class="muted" style="margin-top:8px">En geç 1 iş günü içinde ${RT.esc(f.mail.value.trim())} adresine dönüş yapacağız.</p></div>`;
+  });
+}
+</script>
+</body>
+</html>

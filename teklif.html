@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>Fiyat teklifi | RingTail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.chip { background: rgba(43,82,61,.1); border-radius: 999px; padding: 8px 16px; font-weight: 500; }
+.back { text-decoration: none; font-weight: 500; display: inline-flex; gap: 6px; align-items: center; }
+.options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.opt { background: var(--dark); color: var(--cream); border-radius: 20px; padding: 32px; display: grid; gap: 6px; align-content: start; position: relative; }
+.opt.hl { background: var(--lime); color: var(--dark); }
+.opt .tag { position: absolute; top: 28px; right: 28px; background: var(--dark); color: var(--cream); font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px; }
+.opt h3 { font-size: 30px; }
+.opt .price { font-size: 50px; font-weight: 800; line-height: 1.1; margin-top: 14px; }
+.opt ul { list-style: none; display: grid; gap: 8px; margin: 18px 0 26px; }
+.opt li { display: flex; gap: 10px; align-items: center; }
+.opt .btn { margin-top: auto; }
+.opt:not(.hl) .btn { background: var(--cream); color: var(--dark); }
+.opt.hl .btn { background: var(--dark); color: var(--cream); }
+.empty { text-align: center; padding: 60px 20px; }
+@media (max-width: 900px) { .options { grid-template-columns: 1fr; } .opt .price { font-size: 40px; } }
+</style>
+</head>
+<body data-page="teklif">
+<header id="site-header"></header>
+<main class="wrap">
+  <div class="page-head">
+    <a class="back" href="index.html#teklif">← Teklifi düzenle</a>
+    <h1 style="margin-top:12px">Fiyat teklifiniz</h1>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div id="out"></div>
+  <p class="small muted" style="margin-top:22px">Fiyatlar KDV dahildir ve tahminidir; kesin tutar paketiniz şubede tartılıp ölçüldükten sonra belirlenir.</p>
+</main>
+<footer id="site-footer"></footer>
+<script src="js/app.js"></script>
+<script>
+{
+  const q = new URLSearchParams(location.search);
+  const from = q.get("from"), to = q.get("to"), type = q.get("type") || "Paket", kg = parseFloat(q.get("kg"));
+  const out = document.getElementById("out");
+  if (!RT.country(from) || !RT.country(to) || !(kg > 0)) {
+    out.innerHTML = `<div class="card empty"><h3>Teklif bilgisi eksik</h3><p class="muted" style="margin:8px 0 20px">Ana sayfadaki formdan çıkış, varış ve ağırlık bilgilerini girin.</p><a class="btn btn-dark" href="index.html#teklif">Teklif al</a></div>`;
+  } else {
+    document.getElementById("chips").innerHTML = [`${RT.esc(from)} → ${RT.esc(to)}`, RT.esc(type), `${String(kg).replace(".", ",")} kg`].map(c => `<span class="chip">${c}</span>`).join("");
+    const tick = RT.icon("check", 18);
+    out.innerHTML = `<div class="options">${RT.quote(from, to, type, kg).map(o => `
+      <article class="opt${o.id === "standart" ? " hl" : ""}">
+        ${o.id === "standart" ? '<span class="tag">En çok tercih edilen</span>' : ""}
+        <h3>${o.name}</h3><span class="muted">${o.days}</span>
+        <div class="price">${RT.tl(o.price)}</div>
+        <ul>${o.feats.map(f => `<li>${tick}${f}</li>`).join("")}</ul>
+        <a class="btn" href="gonderi-olustur.html?${new URLSearchParams({ from, to, type, kg, service: o.id })}">Bu seçenekle gönder</a>
+      </article>`).join("")}</div>`;
+  }
+}
+</script>
+</body>
+</html>

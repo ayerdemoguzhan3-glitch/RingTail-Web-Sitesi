@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>RingTail | Uluslararası Kargo</title>
+<meta name="description" content="RingTail ile Türkiye'den dünyanın 50 ülkesine hızlı ve güvenilir kargo gönderimi. Anında fiyat teklifi alın, gönderinizi takip edin.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.hero { position: relative; color: var(--cream); background: var(--dark) url("img/hero.jpg") center 40% / cover no-repeat; }
+.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(43,82,61,.95) 0%, rgba(43,82,61,.8) 38%, rgba(43,82,61,.15) 75%); }
+.hero .wrap { position: relative; padding: 90px 0 150px; }
+.hero p { margin-top: 16px; max-width: 54ch; font-size: 19px; opacity: .92; }
+.quote { position: relative; margin-top: -96px; z-index: 2; }
+.quote form { display: grid; grid-template-columns: 1fr 1fr 210px 140px auto; gap: 16px; align-items: end; margin-top: 18px; }
+.quote .btn { height: 52px; }
+.steps { margin-top: 96px; text-align: center; }
+.steps .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; text-align: left; }
+.step-card { background: var(--dark); color: var(--cream); border-radius: 20px; padding: 32px; text-decoration: none; display: grid; gap: 10px; transition: transform .2s; }
+.step-card:hover { transform: translateY(-4px); }
+.step-card b { width: 40px; height: 40px; border-radius: 50%; background: var(--cream); color: var(--dark); display: grid; place-items: center; font-size: 18px; }
+.step-card h3 { margin-top: 8px; }
+.step-card p { opacity: .8; font-size: 16px; }
+.track-band { background: var(--dark); color: var(--cream); margin-top: 100px; padding: 64px 0; text-align: center; }
+.track-band form { display: flex; max-width: 620px; margin: 28px auto 0; background: var(--cream); border-radius: 14px; overflow: hidden; }
+.track-band input { flex: 1; border: 0; background: transparent; padding: 0 20px; height: 58px; font-size: 18px; font-weight: 600; color: var(--dark); letter-spacing: 1px; outline: none; }
+.track-band input::placeholder { color: var(--dark); opacity: .45; font-weight: 600; letter-spacing: 0; }
+.track-band button { border: 0; background: transparent; padding: 0 22px; cursor: pointer; color: var(--dark); }
+.track-band .err { margin-top: 10px; }
+.green { margin-top: 100px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.green p { margin-top: 16px; max-width: 48ch; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.stat { background: var(--dark); color: var(--cream); border-radius: 18px; padding: 24px 26px; }
+.stat svg { color: var(--lime); }
+.stat strong { display: block; font-size: 40px; font-weight: 800; margin-top: 10px; line-height: 1.1; }
+.stat span { opacity: .8; font-size: 15px; }
+.promo { margin-top: 80px; background: var(--lime); border-radius: 24px; padding: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+@media (max-width: 1000px) { .quote form { grid-template-columns: 1fr 1fr; } .quote .btn { grid-column: 1 / -1; } }
+@media (max-width: 768px) {
+  .hero .wrap { padding: 56px 0 120px; } .hero p { font-size: 16px; }
+  .quote form { grid-template-columns: 1fr; }
+  .steps .grid, .green, .stats { grid-template-columns: 1fr 1fr; }
+  .steps .grid { grid-template-columns: 1fr; } .green { grid-template-columns: 1fr; }
+  .track-band { margin-top: 64px; padding: 44px 0; }
+  .stat strong { font-size: 30px; } .promo { padding: 28px; }
+}
+</style>
+</head>
+<body data-page="index">
+<header id="site-header"></header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Uluslararası dağıtımlar<br>artık çok kolay</h1>
+      <p>İster bir hediye, ister bir sürpriz ya da uzun süredir beklenen bir teslimat olsun; gönderimde hızlı ve güvenilir hizmetin keyfini çıkarın.</p>
+    </div>
+  </section>
+
+  <section class="wrap quote" id="teklif">
+    <div class="panel on-dark">
+      <h3>Hızlı fiyat teklifi alın</h3>
+      <form id="quote" novalidate>
+        <label class="field"><span>Çıkış ülkesi</span><select class="input" name="from" id="q-from"></select></label>
+        <label class="field"><span>Varış ülkesi</span><select class="input" name="to" id="q-to"></select></label>
+        <div class="field"><span>Paket tipi</span>
+          <div class="seg" role="radiogroup" aria-label="Paket tipi">
+            <input type="radio" name="type" id="t1" value="Zarf"><label for="t1">Zarf</label>
+            <input type="radio" name="type" id="t2" value="Paket" checked><label for="t2">Paket</label>
+            <input type="radio" name="type" id="t3" value="Koli"><label for="t3">Koli</label>
+          </div></div>
+        <label class="field"><span>Ağırlık (kg)</span><input class="input" name="kg" type="number" min="0.1" max="70" step="0.1" inputmode="decimal" placeholder="Örn. 2"></label>
+        <button class="btn btn-lime">Teklif Al</button>
+      </form>
+      <p class="err" id="q-err" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="wrap steps">
+    <h2>Şimdi göndermeye hazır mısınız?</h2>
+    <div class="grid">
+      <a class="step-card" href="gonderi-olustur.html"><b>1</b><h3>Gönderim oluşturun</h3><p>Gönderici ve alıcı bilgilerini girin, size uygun hizmeti seçin.</p></a>
+      <a class="step-card" href="kutu-3d.html"><b>2</b><h3>Paketleyin</h3><p>Ürününüzü sağlam bir koliye yerleştirin, takip numaralı etiketinizi yapıştırın.</p></a>
+      <a class="step-card" href="destek.html"><b>3</b><h3>Noktaya bırakın</h3><p>Gönderinizi en yakın hizmet noktasına bırakın ya da kurye çağırın.</p></a>
+    </div>
+  </section>
+
+  <section class="track-band">
+    <div class="wrap">
+      <h2>Gönderiniz nerede?</h2>
+      <p class="muted" style="margin-top:8px">Son durum bilgileri için 10 haneli RingTail takip numaranızı girin.</p>
+      <form id="track" novalidate>
+        <input name="no" inputmode="numeric" maxlength="10" placeholder="Örnek: 0123456789" aria-label="Takip numarası">
+        <button aria-label="Ara"><svg width="26" height="26" viewBox="0 0 256 256" fill="currentColor"><path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.070,68.07,0,0,1,44,112Z"/></svg></button>
+      </form>
+      <p class="err" id="t-err" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="wrap green" id="yesil">
+    <div>
+      <h2>Daha sürdürülebilir gönderim için basit bir yol</h2>
+      <p><strong>RingTail Yeşil Adım</strong> yaklaşımıyla rota optimizasyonu, düşük emisyonlu araçlar ve tekrar kullanılabilir ambalajlarla gönderilerinizin karbon ayak izini azaltıyoruz.</p>
+    </div>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section class="wrap">
+    <div class="promo">
+      <div><h3>Gönderinizin yolculuğunu 3D izleyin</h3><p class="muted" style="margin-top:6px">Koliniz katlanıyor, bantlanıyor ve yola çıkıyor.</p></div>
+      <a class="btn btn-dark" href="kutu-3d.html">3D deneyimi aç</a>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="js/app.js"></script>
+<script>
+{
+  const f = document.getElementById("quote");
+  document.getElementById("q-from").innerHTML = RT.countryOptions("Türkiye");
+  document.getElementById("q-to").innerHTML = RT.countryOptions("", "Ülke seçin");
+  const err = document.getElementById("q-err");
+  f.addEventListener("submit", e => {
+    e.preventDefault(); err.textContent = ""; f.querySelectorAll(".invalid").forEach(x => x.classList.remove("invalid"));
+    const from = f.from.value, to = f.to.value, type = f.type.value, kg = parseFloat(String(f.kg.value).replace(",", "."));
+    if (!to) { f.to.classList.add("invalid"); f.to.focus(); return err.textContent = "Lütfen varış ülkesini seçin."; }
+    if (from === to && from !== "Türkiye") { f.to.classList.add("invalid"); return err.textContent = "Çıkış ve varış ülkesi aynı olamaz."; }
+    const max = type === "Zarf" ? 2 : 70;
+    if (!(kg > 0)) { f.kg.classList.add("invalid"); f.kg.focus(); return err.textContent = "Lütfen paketin ağırlığını girin."; }
+    if (kg > max) { f.kg.classList.add("invalid"); f.kg.focus(); return err.textContent = `${type} için en fazla ${max} kg gönderilebilir.`; }
+    location.href = `teklif.html?${new URLSearchParams({ from, to, type, kg })}`;
+  });
+
+  const t = document.getElementById("track"), te = document.getElementById("t-err");
+  t.no.addEventListener("input", () => { t.no.value = t.no.value.replace(/\D/g, "").slice(0, 10); te.textContent = ""; });
+  t.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!/^\d{10}$/.test(t.no.value)) return te.textContent = "Takip numarası 10 haneli olmalıdır.";
+    location.href = "takip.html?no=" + t.no.value;
+  });
+
+  const stats = [["leaf", "%30", "daha az CO₂ salımı"], ["recycle", "12.000+", "geri dönüştürülmüş koli"], ["bolt", "%40", "elektrikli araç filosu"], ["tree", "8.500", "dikilen fidan"]];
+  const P = {
+    leaf: "M227.42,39.86a12,12,0,0,0-11.28-11.28c-39.6-2.33-74.59,2.34-104,13.87C84,53.48,62.31,70.58,49.39,91.9c-17.62,29.11-17.66,64.45-.45,98.19L31.51,207.52a12,12,0,0,0,17,17l17.43-17.43c16.74,8.54,33.88,12.85,50.45,12.85a91.31,91.31,0,0,0,47.74-13.3c21.32-12.92,38.42-34.62,49.45-62.75C225.08,114.46,229.75,79.46,227.42,39.86ZM151.66,186.08C131.57,198.25,108,199.17,83.94,189l84.54-84.54a12,12,0,1,0-17-17L67,172.06c-10.14-24-9.22-47.63,3-67.72,20.91-34.53,70.54-53.72,134-52.25C205.38,115.53,186.19,165.17,151.66,186.08Z",
+    recycle: "M100,208a12,12,0,0,1-12,12H40a28,28,0,0,1-24.23-42l29.45-50.88-4.76,1.27a12,12,0,1,1-6.2-23.18l32.77-8.77a12,12,0,0,1,14.69,8.48l8.79,32.77a12,12,0,1,1-23.17,6.22L66.08,139l-29.5,51A4,4,0,0,0,40,196H88A12,12,0,0,1,100,208ZM128,36a3.87,3.87,0,0,1,3.46,2l29.45,50.87-4.75-1.27A12,12,0,1,0,150,110.78l32.77,8.79a12,12,0,0,0,14.69-8.48L206.2,78.3A12,12,0,1,0,183,72.08l-1.31,4.86L152.23,26a28,28,0,0,0-48.46,0L80.61,66a12,12,0,1,0,20.77,12l23.16-40A3.87,3.87,0,0,1,128,36ZM240.19,178l-23.14-40a12,12,0,1,0-20.77,12l23.14,40a4,4,0,0,1-3.46,6H157l3.51-3.51a12,12,0,1,0-17-17l-24,24a12,12,0,0,0,0,17l24,24a12,12,0,1,0,17-17L157,220h59a28,28,0,0,0,24.23-42Z",
+    bolt: "M219.71,117.38a12,12,0,0,0-7.25-8.52L161.28,88.39l10.59-70.61a12,12,0,0,0-20.64-10l-112,120a12,12,0,0,0,4.31,19.33l51.18,20.47L84.13,238.22a12,12,0,0,0,20.64,10l112-120A12,12,0,0,0,219.71,117.38ZM113.6,203.55l6.27-41.77a12,12,0,0,0-7.41-12.92L68.74,131.37,142.4,52.45l-6.27,41.77a12,12,0,0,0,7.41,12.92l43.72,17.49Z",
+    tree: "M233.47,184.63,192.54,132H208a12,12,0,0,0,9.51-19.32l-80-104a12,12,0,0,0-19,0l-80,104A12,12,0,0,0,48,132H63.46L22.53,184.63A12,12,0,0,0,32,204h84v36a12,12,0,0,0,24,0V204h84a12,12,0,0,0,9.47-19.37ZM56.54,180l40.93-52.63A12,12,0,0,0,88,108H72.37L128,35.68,183.63,108H168a12,12,0,0,0-9.47,19.37L199.46,180Z" };
+  document.getElementById("stats").innerHTML = stats.map(([i, n, l]) =>
+    `<div class="stat"><svg width="30" height="30" viewBox="0 0 256 256" fill="currentColor"><path d="${P[i]}"/></svg><strong>${n}</strong><span>${l}</span></div>`).join("");
+}
+</script>
+</body>
+</html>

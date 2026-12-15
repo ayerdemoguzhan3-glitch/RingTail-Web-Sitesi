@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>Gönderilerim | RingTail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.head-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.tile { background: var(--dark); color: var(--cream); border-radius: 18px; padding: 24px 28px; }
+.tile strong { display: block; font-size: 44px; font-weight: 800; color: var(--lime); line-height: 1.1; }
+.tabs { display: flex; gap: 10px; flex-wrap: wrap; margin: 32px 0 18px; }
+.tabs button { height: 44px; padding: 0 20px; border-radius: 999px; border: 1.5px solid var(--dark); background: transparent; font-weight: 600; cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: var(--dark); color: var(--cream); }
+.list { background: var(--dark); color: var(--cream); border-radius: 20px; padding: 8px 32px 16px; }
+.row { display: grid; grid-template-columns: 150px 1.2fr 1.4fr 120px 150px 120px; gap: 16px; align-items: center; padding: 18px 0; border-bottom: 1px solid rgba(238,241,211,.15); }
+.row:last-child { border-bottom: 0; }
+.row.hd { font-size: 14px; font-weight: 600; opacity: .6; padding: 18px 0 10px; }
+.row .no { font-weight: 700; }
+.row small { display: block; opacity: .6; font-size: 12px; }
+.row .btn { height: 40px; padding: 0 16px; font-size: 15px; }
+.gate { text-align: center; padding: 64px 24px; }
+.gate .btns { display: flex; gap: 12px; justify-content: center; margin-top: 24px; flex-wrap: wrap; }
+.none { padding: 40px 0; text-align: center; opacity: .8; }
+@media (max-width: 900px) {
+  .tiles { grid-template-columns: 1fr 1fr 1fr; gap: 10px; } .tile { padding: 16px; } .tile strong { font-size: 30px; } .tile span { font-size: 13px; }
+  .list { padding: 6px 18px; } .row.hd { display: none; }
+  .row { grid-template-columns: 1fr auto; gap: 4px 12px; }
+  .row .c-to { grid-column: 1; } .row .c-date, .row .c-name { display: none; }
+  .row .c-badge { grid-row: 1; grid-column: 2; } .row .c-act { grid-column: 2; grid-row: 2 / span 2; }
+}
+</style>
+</head>
+<body data-page="gonderilerim">
+<header id="site-header"></header>
+<main class="wrap" id="main"></main>
+<footer id="site-footer"></footer>
+<script src="js/app.js"></script>
+<script>
+{
+  const main = document.getElementById("main"), u = RT.user(), e = RT.esc;
+  if (!u) {
+    main.innerHTML = `<div class="page-head"><h1>Gönderilerim</h1></div>
+      <div class="panel gate"><h2>Tüm gönderileriniz tek bir yerde</h2>
+      <p class="muted" style="margin:12px auto 0;max-width:52ch">Önceki gönderilerinizi görmek, daha hızlı takip etmek ve kolayca yeni gönderi oluşturmak için giriş yapın ya da üye olun.</p>
+      <div class="btns"><button class="btn btn-lime" data-auth="login">Giriş Yap</button><button class="btn btn-ghost" data-auth="register">Üye Ol</button></div></div>`;
+  } else {
+    const SAMPLES = [["4827153096", "Lukas Schneider", "Berlin, Almanya"], ["7301948265", "Emily Carter", "Londra, Birleşik Krallık"],
+                     ["5590231847", "Daan de Vries", "Amsterdam, Hollanda"], ["9182736450", "Camille Laurent", "Paris, Fransa"]];
+    const own = RT.shipments().filter(s => !s.owner || s.owner === u.email).map(s => ({ no: s.no, name: s.receiver.name, to: `${s.receiver.city}, ${s.receiver.country}`, date: s.created, sample: false }));
+    const samples = SAMPLES.map(([no, name, to]) => ({ no, name, to, date: RT.track(no).times[0], sample: true }));
+    const all = [...own, ...samples].map(x => ({ ...x, status: RT.track(x.no).status }));
+    const active = all.filter(x => x.status !== "Teslim edildi").length, delivered = all.length - active;
+    main.innerHTML = `<div class="page-head head-row"><div><h1>Gönderilerim</h1><p class="muted">Merhaba ${e(u.name.split(" ")[0])}, gönderileriniz burada.</p></div>
+      <a class="btn btn-lime" href="gonderi-olustur.html">+ Yeni gönderi</a></div>
+      <div class="tiles"><div class="tile"><strong>${active}</strong><span>Aktif gönderi</span></div><div class="tile"><strong>${delivered}</strong><span>Teslim edilen</span></div><div class="tile"><strong>${all.length}</strong><span>Toplam</span></div></div>
+      <div class="tabs" role="group" aria-label="Filtre">
+        <button data-f="all" aria-pressed="true">Tümü (${all.length})</button><button data-f="active" aria-pressed="false">Aktif (${active})</button><button data-f="done" aria-pressed="false">Teslim edildi (${delivered})</button></div>
+      <div class="list on-dark" id="list"></div>
+      <p class="small muted" style="margin-top:12px">“Örnek” etiketli satırlar tanıtım amaçlıdır. Oluşturduğunuz gönderiler bu tarayıcıda saklanır.</p>`;
+    const list = document.getElementById("list");
+    const draw = f => {
+      const rows = all.filter(x => f === "all" || (f === "active" ? x.status !== "Teslim edildi" : x.status === "Teslim edildi"));
+      list.innerHTML = `<div class="row hd"><span>Takip no</span><span>Alıcı</span><span>Varış</span><span>Tarih</span><span>Durum</span><span></span></div>` +
+        (rows.length ? rows.map(x => `<div class="row"><span class="no">${x.no}${x.sample ? "<small>Örnek</small>" : ""}</span><span class="c-name">${e(x.name)}</span>
+          <span class="c-to">${e(x.to)}</span><span class="c-date">${new Date(x.date).toLocaleDateString("tr-TR")}</span>
+          <span class="c-badge"><span class="badge ${RT.badgeClass(x.status)}">${x.status}</span></span>
+          <span class="c-act"><a class="btn btn-lime" href="takip.html?no=${x.no}">Takip et</a></span></div>`).join("") : `<p class="none">Bu filtrede gönderi yok.</p>`);
+    };
+    document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(b.dataset.f); });
+    draw("all");
+  }
+}
+</script>
+</body>
+</html>

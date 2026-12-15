@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>Gönderi oluştur | RingTail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.stepper { display: grid; grid-template-columns: repeat(5, 1fr); position: relative; margin: 8px 0 32px; }
+.stepper::before, .stepper .fill { content: ""; position: absolute; top: 15px; left: 10%; height: 4px; border-radius: 2px; }
+.stepper::before { right: 10%; background: rgba(43,82,61,.15); }
+.stepper .fill { background: var(--dark); transition: width .4s; }
+.stepper div { position: relative; text-align: center; font-size: 15px; opacity: .55; }
+.stepper i { width: 34px; height: 34px; margin: 0 auto 8px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 700; font-size: 14px; background: var(--cream); border: 2px solid rgba(43,82,61,.3); }
+.stepper .done, .stepper .now { opacity: 1; font-weight: 600; }
+.stepper .done i { background: var(--dark); border-color: var(--dark); color: var(--cream); }
+.stepper .now i { background: var(--lime); border: 3px solid var(--dark); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; }
+.full { grid-column: 1 / -1; }
+.panel h3 { margin-bottom: 22px; }
+.actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 30px; }
+.dims { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.svc { display: grid; gap: 12px; }
+.svc label { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; background: var(--cream); color: var(--dark); border-radius: 14px; padding: 18px 22px; cursor: pointer; border: 3px solid transparent; }
+.svc input { appearance: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--dark); display: grid; place-items: center; }
+.svc input:checked { border-width: 7px; }
+.svc label:has(input:checked) { background: var(--lime); }
+.svc b { font-size: 19px; } .svc small { display: block; opacity: .7; font-size: 14px; }
+.svc .p { font-size: 24px; font-weight: 800; }
+.svc.two { grid-template-columns: 1fr 1fr; }
+.svc.two label { grid-template-columns: auto 1fr auto; padding: 14px 18px; }
+.svc.two label:has(input:checked) { background: var(--cream); border-color: var(--lime); }
+.summary { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.summary .card { color: var(--dark); background: var(--cream); position: relative; }
+.summary h4 { font-size: 14px; opacity: .6; margin-bottom: 6px; }
+.summary .edit { position: absolute; top: 18px; right: 18px; background: none; border: 0; font-weight: 600; text-decoration: underline; cursor: pointer; color: var(--dark); }
+.total { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(238,241,211,.25); margin-top: 24px; padding-top: 18px; }
+.total strong { font-size: 36px; }
+.success { text-align: center; max-width: 720px; margin: 40px auto 0; }
+.success .ok { width: 96px; height: 96px; border-radius: 50%; background: var(--lime); color: var(--dark); display: grid; place-items: center; margin: 0 auto 20px; }
+.success .no { font-size: 44px; font-weight: 800; color: var(--lime); letter-spacing: 2px; margin: 6px 0 14px; }
+.success .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 26px; }
+@media (max-width: 768px) {
+  .grid2, .summary, .svc.two { grid-template-columns: 1fr; }
+  .stepper div { font-size: 11px; } .stepper i { width: 28px; height: 28px; }
+  .stepper::before, .stepper .fill { top: 12px; }
+  .success .no { font-size: 32px; }
+}
+</style>
+</head>
+<body data-page="olustur">
+<header id="site-header"></header>
+<main class="wrap">
+  <div class="page-head"><h1>Gönderi oluştur</h1></div>
+  <div class="stepper" id="stepper"><span class="fill"></span></div>
+  <form class="panel on-dark" id="wizard" novalidate></form>
+  <div id="done" hidden></div>
+</main>
+<footer id="site-footer"></footer>
+<script src="js/app.js"></script>
+<script>
+{
+  const STEPS = ["Gönderici", "Alıcı", "Paket", "Hizmet", "Onay"];
+  const q = new URLSearchParams(location.search), u = RT.user();
+  let d = RT.store.get("rt_draft", null) || {
+    sender: { name: u ? u.name : "", phone: "", email: u ? u.email : "", country: q.get("from") || "Türkiye", city: "", address: "" },
+    receiver: { name: "", phone: "", country: q.get("to") || "", city: "", postcode: "", address: "" },
+    pkg: { type: q.get("type") || "Paket", kg: q.get("kg") || "", w: "", l: "", h: "", value: "", content: "", fragile: false },
+    service: q.get("service") || "standart", delivery: "nokta", terms: false
+  };
+  if (q.get("to")) { d.receiver.country = q.get("to"); d.sender.country = q.get("from") || d.sender.country; d.pkg.type = q.get("type") || d.pkg.type; d.pkg.kg = q.get("kg") || d.pkg.kg; d.service = q.get("service") || d.service; }
+  let step = 0;
+  const save = () => RT.store.set("rt_draft", d, true);
+  const form = document.getElementById("wizard"), e = RT.esc;
+  const field = (label, name, val, attrs = "", cls = "") => `<label class="field ${cls}"><span>${label}</span><input class="input" name="${name}" value="${e(val)}" ${attrs}></label>`;
+  const countrySel = (label, name, val, cls = "") => `<label class="field ${cls}"><span>${label}</span><select class="input" name="${name}">${RT.countryOptions(val, "Ülke seçin")}</select></label>`;
+  const prices = () => RT.quote(d.sender.country, d.receiver.country, d.pkg.type, parseFloat(String(d.pkg.kg).replace(",", ".")) || 1);
+  const total = () => { const s = prices().find(p => p.id === d.service); return s.price + (d.delivery === "kurye" ? 50 : 0); };
+
+  const views = [
+    () => `<h3>Gönderici bilgileri</h3><div class="grid2">
+      ${field("Ad Soyad", "s_name", d.sender.name, 'autocomplete="name" placeholder="Adınız ve soyadınız"')}
+      ${field("Telefon", "s_phone", d.sender.phone, 'type="tel" autocomplete="tel" placeholder="05XX XXX XX XX"')}
+      ${field("E-posta", "s_email", d.sender.email, 'type="email" autocomplete="email" placeholder="ornek@eposta.com"')}
+      ${countrySel("Ülke", "s_country", d.sender.country)}
+      ${field("İl / İlçe", "s_city", d.sender.city, 'placeholder="Örn. Bursa / Nilüfer"')}
+      <label class="field full"><span>Adres</span><textarea class="input" name="s_address" placeholder="Mahalle, cadde, bina ve daire no">${e(d.sender.address)}</textarea></label></div>`,
+    () => `<h3>Alıcı bilgileri</h3><div class="grid2">
+      ${field("Ad Soyad", "r_name", d.receiver.name, 'placeholder="Alıcının adı ve soyadı"')}
+      ${field("Telefon", "r_phone", d.receiver.phone, 'type="tel" placeholder="Ülke koduyla, örn. +49 30 1234567"')}
+      ${countrySel("Ülke", "r_country", d.receiver.country)}
+      ${field("Şehir", "r_city", d.receiver.city, 'placeholder="Örn. Berlin"')}
+      ${field("Posta kodu", "r_postcode", d.receiver.postcode, 'placeholder="Örn. 10115"')}
+      <label class="field full"><span>Adres</span><textarea class="input" name="r_address" placeholder="Alıcının açık adresi">${e(d.receiver.address)}</textarea></label></div>`,
+    () => `<h3>Paket bilgileri</h3><div class="grid2">
+      <div class="field"><span>Paket tipi</span><div class="seg">${["Zarf", "Paket", "Koli"].map((t, i) => `<input type="radio" name="p_type" id="pt${i}" value="${t}"${d.pkg.type === t ? " checked" : ""}><label for="pt${i}">${t}</label>`).join("")}</div></div>
+      ${field("Ağırlık (kg)", "p_kg", d.pkg.kg, 'type="number" min="0.1" max="70" step="0.1" inputmode="decimal" placeholder="Kilogram cinsinden"')}
+      <div class="field"><span>Ölçüler (cm)</span><div class="dims">
+        <input class="input" name="p_w" value="${e(d.pkg.w)}" type="number" min="1" inputmode="numeric" placeholder="En" aria-label="En">
+        <input class="input" name="p_l" value="${e(d.pkg.l)}" type="number" min="1" inputmode="numeric" placeholder="Boy" aria-label="Boy">
+        <input class="input" name="p_h" value="${e(d.pkg.h)}" type="number" min="1" inputmode="numeric" placeholder="Yük." aria-label="Yükseklik"></div></div>
+      ${field("Beyan edilen değer (₺)", "p_value", d.pkg.value, 'type="number" min="1" inputmode="numeric" placeholder="₺ cinsinden"')}
+      ${field("Paket içeriği", "p_content", d.pkg.content, 'placeholder="Paketin içinde ne var?"', "full")}
+      <label class="check full"><input type="checkbox" name="p_fragile"${d.pkg.fragile ? " checked" : ""}> Kırılabilir eşya içeriyor</label></div>`,
+    () => `<h3>Hizmet seçimi</h3><div class="svc">${prices().map(p => `
+      <label><input type="radio" name="service" value="${p.id}"${d.service === p.id ? " checked" : ""}><span><b>${p.name}</b><small>${p.days} · ${p.note}</small></span><span class="p">${RT.tl(p.price)}</span></label>`).join("")}</div>
+      <p style="margin:26px 0 10px;font-size:14px;opacity:.85">Teslim şekli</p>
+      <div class="svc two">
+        <label><input type="radio" name="delivery" value="kurye"${d.delivery === "kurye" ? " checked" : ""}><span>Kurye adresimden alsın</span><small>+₺50</small></label>
+        <label><input type="radio" name="delivery" value="nokta"${d.delivery === "nokta" ? " checked" : ""}><span>Hizmet noktasına bırakacağım</span><small>Ücretsiz</small></label></div>`,
+    () => { const s = prices().find(p => p.id === d.service);
+      const blk = (t, i, html) => `<div class="card"><h4>${t}</h4><button type="button" class="edit" data-go="${i}">Düzenle</button>${html}</div>`;
+      return `<h3>Bilgilerinizi kontrol edin</h3><div class="summary">
+      ${blk("Gönderici", 0, `${e(d.sender.name)}<br>${e(d.sender.address)}<br>${e(d.sender.city)}, ${e(d.sender.country)}`)}
+      ${blk("Alıcı", 1, `${e(d.receiver.name)}<br>${e(d.receiver.address)}<br>${e(d.receiver.postcode)} ${e(d.receiver.city)}, ${e(d.receiver.country)}`)}
+      ${blk("Paket", 2, `${e(d.pkg.type)} · ${e(String(d.pkg.kg).replace(".", ","))} kg · ${e(d.pkg.w)} × ${e(d.pkg.l)} × ${e(d.pkg.h)} cm<br>${e(d.pkg.content)}<br>Beyan değeri: ${RT.tl(d.pkg.value)}${d.pkg.fragile ? "<br>Kırılabilir" : ""}`)}
+      ${blk("Hizmet", 3, `${s.name} · ${s.days}<br>${d.delivery === "kurye" ? "Kurye adresten alacak (+₺50)" : "Hizmet noktasına bırakılacak"}`)}</div>
+      <div class="total"><span>Toplam tutar</span><strong>${RT.tl(total())}</strong></div>
+      <label class="check" style="margin-top:18px"><input type="checkbox" name="terms"${d.terms ? " checked" : ""}> Gönderim koşullarını okudum ve kabul ediyorum.</label>`; }
+  ];
+
+  function render() {
+    document.getElementById("stepper").innerHTML = `<span class="fill" style="width:${step * 20}%"></span>` +
+      STEPS.map((s, i) => `<div class="${i < step ? "done" : i === step ? "now" : ""}"><i>${i < step ? RT.icon("check", 16) : i + 1}</i>${s}</div>`).join("");
+    form.innerHTML = views[step]() + `<p class="err" id="err" aria-live="polite" style="margin-top:14px"></p>
+      <div class="actions"><button type="button" class="btn btn-ghost" id="back">${step === 0 ? "Vazgeç" : "Geri"}</button>
+      <button class="btn btn-lime">${step === 4 ? "Gönderiyi oluştur" : "Devam et"}</button></div>`;
+    form.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { step = +b.dataset.go; render(); scrollTo({ top: 0, behavior: "smooth" }); });
+    document.getElementById("back").onclick = () => { if (step === 0) location.href = "index.html"; else { collect(); step--; render(); } };
+    form.querySelectorAll("input,select,textarea").forEach(i => i.addEventListener("input", () => { i.classList.remove("invalid"); collect(); if (step === 3) refreshTotal(); }));
+  }
+  const refreshTotal = () => {};
+  function collect() {
+    const v = n => form.elements[n] ? form.elements[n].value.trim() : undefined;
+    if (step === 0) Object.assign(d.sender, { name: v("s_name"), phone: v("s_phone"), email: v("s_email"), country: v("s_country"), city: v("s_city"), address: v("s_address") });
+    if (step === 1) Object.assign(d.receiver, { name: v("r_name"), phone: v("r_phone"), country: v("r_country"), city: v("r_city"), postcode: v("r_postcode"), address: v("r_address") });
+    if (step === 2) Object.assign(d.pkg, { type: v("p_type"), kg: v("p_kg"), w: v("p_w"), l: v("p_l"), h: v("p_h"), value: v("p_value"), content: v("p_content"), fragile: form.elements.p_fragile.checked });
+    if (step === 3) { d.service = v("service"); d.delivery = v("delivery"); }
+    if (step === 4) d.terms = form.elements.terms.checked;
+    save();
+  }
+  function validate() {
+    const bad = (name, msg) => { const el = form.elements[name]; if (el && el.classList) { el.classList.add("invalid"); el.focus(); } document.getElementById("err").textContent = msg; return false; };
+    const tel = s => s.replace(/\D/g, "").length >= 10, mail = s => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
+    if (step === 0) {
+      if (d.sender.name.split(" ").filter(Boolean).length < 2) return bad("s_name", "Lütfen adınızı ve soyadınızı girin.");
+      if (!tel(d.sender.phone)) return bad("s_phone", "Geçerli bir telefon numarası girin.");
+      if (!mail(d.sender.email)) return bad("s_email", "Geçerli bir e-posta adresi girin.");
+      if (!d.sender.country) return bad("s_country", "Ülke seçin.");
+      if (d.sender.city.length < 2) return bad("s_city", "İl ve ilçe bilgisini girin.");
+      if (d.sender.address.length < 10) return bad("s_address", "Adresinizi açık şekilde yazın.");
+    }
+    if (step === 1) {
+      if (d.receiver.name.split(" ").filter(Boolean).length < 2) return bad("r_name", "Alıcının adını ve soyadını girin.");
+      if (d.receiver.phone.replace(/\D/g, "").length < 7) return bad("r_phone", "Alıcının telefon numarasını girin.");
+      if (!d.receiver.country) return bad("r_country", "Alıcının ülkesini seçin.");
+      if (d.receiver.country === d.sender.country && d.sender.country !== "Türkiye") return bad("r_country", "Alıcı ülkesi gönderici ülkesiyle aynı olamaz.");
+      if (d.receiver.city.length < 2) return bad("r_city", "Şehir bilgisini girin.");
+      if (!/^[A-Za-z0-9 -]{3,10}$/.test(d.receiver.postcode)) return bad("r_postcode", "Geçerli bir posta kodu girin.");
+      if (d.receiver.address.length < 10) return bad("r_address", "Alıcının açık adresini yazın.");
+    }
+    if (step === 2) {
+      const kg = parseFloat(String(d.pkg.kg).replace(",", ".")), max = d.pkg.type === "Zarf" ? 2 : 70;
+      if (!(kg > 0)) return bad("p_kg", "Paketin ağırlığını girin.");
+      if (kg > max) return bad("p_kg", `${d.pkg.type} için en fazla ${max} kg gönderilebilir.`);
+      for (const [k, t] of [["p_w", "En"], ["p_l", "Boy"], ["p_h", "Yükseklik"]]) if (!(+d.pkg[k.slice(2)] > 0) || +d.pkg[k.slice(2)] > 150) return bad(k, `${t} değerini 1–150 cm arasında girin.`);
+      if (!(+d.pkg.value > 0)) return bad("p_value", "Beyan edilen değeri girin.");
+      if (d.pkg.content.length < 3) return bad("p_content", "Paket içeriğini kısaca yazın.");
+    }
+    if (step === 4 && !d.terms) return bad("terms", "Devam etmek için gönderim koşullarını onaylayın.");
+    return true;
+  }
+  form.addEventListener("submit", ev => {
+    ev.preventDefault(); collect(); if (!validate()) return;
+    if (step < 4) { step++; render(); scrollTo({ top: 0, behavior: "smooth" }); return; }
+    const s = prices().find(p => p.id === d.service), no = RT.newTrackingNo();
+    RT.saveShipment({ no, created: new Date().toISOString(), owner: (RT.user() || {}).email || null,
+      sender: d.sender, receiver: d.receiver, pkg: { ...d.pkg, kg: parseFloat(String(d.pkg.kg).replace(",", ".")) },
+      service: s.name, delivery: d.delivery, total: total() });
+    RT.store.del("rt_draft");
+    form.hidden = true; document.getElementById("stepper").hidden = true;
+    const done = document.getElementById("done"); done.hidden = false;
+    done.innerHTML = `<div class="panel success"><div class="ok">${RT.icon("check", 48)}</div>
+      <h2>Gönderiniz oluşturuldu!</h2><p class="muted" style="margin-top:14px">Takip numaranız</p><div class="no">${no}</div>
+      <p class="muted">Gönderinizi 7 gün içinde size en yakın RingTail hizmet noktasına bırakabilirsiniz. Her adımını takip numaranızla izleyebilirsiniz.</p>
+      <div class="btns"><a class="btn btn-lime" href="takip.html?no=${no}">Gönderiyi takip et</a><a class="btn btn-ghost" href="gonderilerim.html">Gönderilerime git</a></div></div>`;
+    scrollTo({ top: 0, behavior: "smooth" });
+  });
+  render();
+}
+</script>
+</body>
+</html>

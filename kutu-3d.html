@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>RingTail 3D gönderim yolculuğu</title>
+<meta name="claude:search" content="Kargo markası RingTail için kaydırmayla oynayan 3D bir tanıtım sayfası. Sayfa aşağı kaydırıldıkça karton bir koli katlanıp kutuya dönüşüyor, içine paket düşüyor, kapakları kapanıp bantlanıyor ve hizmet noktasına bırakılıyor. Limon yeşili ve koyu yeşil renklerde, scroll ile anlatılan ürün hikâyesi tarzında bir sayfa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--lime:#A3C944;--dark:#2B523D;--cream:#EEF1D3;--bg:light-dark(#EEF1D3,#14281D);--ink:light-dark(#2B523D,#EEF1D3);--card:light-dark(rgba(238,241,211,.86),rgba(20,40,29,.82))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Inter",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:fixed;inset:0 0 auto;z-index:5;background:#2B523D;color:#EEF1D3}
+.bar{max-width:1240px;margin:auto;padding:0 20px;height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;text-decoration:none;font-weight:800;font-size:24px}
+.logo img{height:62px;display:block}
+nav{display:flex;gap:24px;font-weight:500}
+nav a{text-decoration:none;opacity:.8}nav a:hover{opacity:1}
+.cta-s{background:#A3C944;color:#2B523D;padding:10px 20px;border-radius:999px;text-decoration:none;font-weight:600;white-space:nowrap}
+@media(max-width:700px){nav{display:none}.bar{height:64px}.logo img{height:50px}}
+</style>
+<header>
+  <div class="bar">
+    <a class="logo" href="index.html"><img src="img/logo-koyu.png" alt="RingTail" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'RingTail'}))"></a>
+    <nav><a href="index.html">Ana Sayfa</a><a href="#">Destek</a><a href="#">Gönderilerim</a><a href="takip.html">Kargo Takip</a></nav>
+    <a class="cta-s" href="takip.html">Kargo takip</a>
+  </div>
+</header>
+
+<style>
+#stage{position:fixed;inset:0;z-index:0}
+#stage canvas{display:block;width:100%;height:100%}
+#load{position:fixed;inset:0;display:grid;place-items:center;z-index:1;font-weight:600;transition:opacity .5s}
+#load.done{opacity:0;pointer-events:none}
+</style>
+<div id="stage"></div>
+<div id="load">3D sahne hazırlanıyor…</div>
+
+<style>
+main{position:relative;z-index:2}
+section{min-height:100vh;max-width:1240px;margin:auto;padding:110px 20px 60px;display:flex;align-items:center}
+.txt{max-width:440px;background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:28px 30px;border-radius:22px}
+.step{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;margin-bottom:12px}
+.num{width:34px;height:34px;border-radius:50%;background:var(--lime);color:#2B523D;display:grid;place-items:center;font-weight:800}
+h1{font-size:clamp(36px,6vw,56px);line-height:1.05;font-weight:800;margin-bottom:16px}
+h2{font-size:clamp(30px,4.5vw,44px);line-height:1.08;font-weight:800;margin-bottom:12px}
+.txt p{font-size:17px;opacity:.85}
+.hint{margin-top:22px;font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
+.hint span{display:inline-block;animation:b 1.6s ease-in-out infinite}
+@keyframes b{50%{transform:translateY(6px)}}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{padding:14px 26px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid currentColor}
+.btn.p{background:var(--lime);color:#2B523D;border-color:var(--lime)}
+@media(max-width:900px){section{align-items:flex-end;padding-bottom:28px}.txt{max-width:none;width:100%;padding:22px}}
+</style>
+<main>
+  <section id="s0">
+    <div class="txt">
+      <h1>Gönderiniz nasıl yola çıkıyor?</h1>
+      <p>Aşağı kaydırın, paketinizin RingTail ile yolculuğunu üç adımda izleyin.</p>
+      <div class="hint"><span>↓</span> Kaydırarak başlayın</div>
+    </div>
+  </section>
+  <section id="s1">
+    <div class="txt">
+      <div class="step"><span class="num">1</span>Gönderim oluşturun</div>
+      <h2>Birkaç dakikada hazır</h2>
+      <p>Gönderici ve alıcı bilgilerini girin, size uygun hizmeti seçin. Koliniz şekillenmeye başladı bile.</p>
+    </div>
+  </section>
+  <section id="s2">
+    <div class="txt">
+      <div class="step"><span class="num">2</span>Paketleyin</div>
+      <h2>Kapatın, bantlayın, etiketleyin</h2>
+      <p>Ürününüzü sağlam bir koliye yerleştirin. Kapakları kapatıp bantlayın; takip numaralı etiketiniz otomatik oluşur.</p>
+    </div>
+  </section>
+  <section id="s3">
+    <div class="txt">
+      <div class="step"><span class="num">3</span>Noktaya bırakın</div>
+      <h2>En yakın noktaya teslim edin</h2>
+      <p>Paketinizi size en yakın RingTail hizmet noktasına bırakın ya da kurye çağırın. Gerisini biz hallederiz.</p>
+    </div>
+  </section>
+  <section id="s4">
+    <div class="txt">
+      <h2>Gönderiniz yolda</h2>
+      <p>Her adımını takip numaranızla anlık izleyin.</p>
+      <div class="btns"><a class="btn p" href="index.html">Gönderi oluştur</a><a class="btn" href="takip.html">Kargo takip</a></div>
+    </div>
+  </section>
+</main>
+
+<style>
+.prog{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:4;display:flex;flex-direction:column;gap:14px}
+.prog div{display:flex;align-items:center;gap:10px;justify-content:flex-end;font-size:14px;font-weight:600;opacity:.45;transition:opacity .3s}
+.prog i{width:12px;height:12px;border-radius:50%;border:2px solid currentColor;transition:background .3s,transform .3s}
+.prog div.on{opacity:1}.prog div.on i{background:var(--lime);border-color:var(--lime);transform:scale(1.3)}
+footer{position:relative;z-index:2;text-align:center;padding:28px 20px;background:#2B523D;color:#EEF1D3;font-size:15px}
+@media(max-width:900px){.prog{display:none}}
+</style>
+<div class="prog" id="prog"><div><span>Oluştur</span><i></i></div><div><span>Paketle</span><i></i></div><div><span>Bırak</span><i></i></div></div>
+<footer>2026 © RingTail. Tüm hakları saklıdır.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+{
+const DARK=0x2B523D, LIME=0xA3C944, CREAM=0xEEF1D3;
+const stage=document.getElementById('stage');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.outputColorSpace=THREE.SRGBColorSpace;
+stage.appendChild(R.domElement);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(35,1,0.1,100);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x9aa57a,1.4));
+const sun=new THREE.DirectionalLight(0xffffff,2.2);
+sun.position.set(4,8,5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6});sun.shadow.radius=6;
+scene.add(sun);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.18}));
+ground.rotation.x=-Math.PI/2;ground.position.y=-0.26;ground.receiveShadow=true;scene.add(ground);
+
+/* ---------- textures drawn on canvas ---------- */
+const tex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;};
+const kraft=(g,w,h)=>{g.fillStyle='#C99E66';g.fillRect(0,0,w,h);for(let i=0;i<w*h/40;i++){g.fillStyle=`rgba(${Math.random()<.5?'90,60,25':'255,235,200'},${Math.random()*.08})`;g.fillRect(Math.random()*w,Math.random()*h,2,2);}for(let x=0;x<w;x+=14){g.fillStyle='rgba(80,50,20,.035)';g.fillRect(x,0,6,h);}};
+const kraftTex=tex(512,512,kraft);
+const printTex=tex(1024,640,(g,w,h)=>{kraft(g,w,h);g.fillStyle='#2B523D';g.font='800 150px Inter,sans-serif';g.textAlign='center';g.fillText('RingTail',w/2,h/2+20);g.font='600 46px Inter,sans-serif';g.fillText('↑  BU TARAF YUKARI  ↑',w/2,h/2+120);});
+const tapeTex=tex(1024,128,(g,w,h)=>{g.fillStyle='#A3C944';g.fillRect(0,0,w,h);g.fillStyle='#2B523D';g.font='800 56px Inter,sans-serif';for(let x=20;x<w;x+=300)g.fillText('RINGTAIL',x,84);});
+const labelTex=tex(800,520,(g,w,h)=>{g.fillStyle='#ffffff';g.fillRect(0,0,w,h);g.fillStyle='#2B523D';g.fillRect(0,0,w,110);g.fillStyle='#EEF1D3';g.font='800 64px Inter,sans-serif';g.fillText('RingTail',36,78);g.fillStyle='#A3C944';g.font='700 34px Inter,sans-serif';g.textAlign='right';g.fillText('STANDART',w-36,74);g.textAlign='left';g.fillStyle='#2B523D';g.font='500 30px Inter,sans-serif';g.fillText('Çıkış: Bursa, Türkiye',36,170);g.fillText('Varış: Berlin, Almanya',36,214);g.font='700 30px Inter,sans-serif';g.fillText('Takip no: 4827153096',36,266);let x=36;while(x<w-40){const bw=[3,6,9][Math.floor(Math.random()*3)];g.fillRect(x,310,bw,150);x+=bw+[4,6,8][Math.floor(Math.random()*3)];}});
+
+const mKraft=new THREE.MeshStandardMaterial({map:kraftTex,roughness:.92});
+const mPrint=new THREE.MeshStandardMaterial({map:printTex,roughness:.92});
+const mTape=new THREE.MeshStandardMaterial({map:tapeTex,roughness:.5});
+const mLabel=new THREE.MeshStandardMaterial({map:labelTex,roughness:.7});
+const mDark=new THREE.MeshStandardMaterial({color:DARK,roughness:.6});
+const mLime=new THREE.MeshStandardMaterial({color:LIME,roughness:.55});
+const mCream=new THREE.MeshStandardMaterial({color:CREAM,roughness:.7});
+
+const mesh=(geo,mat)=>{const m=new THREE.Mesh(geo,mat);m.castShadow=true;m.receiveShadow=true;return m;};
+/* ---------- the box ---------- */
+const W=2.2,D=1.6,H=1.4,t=0.035;
+const box=new THREE.Group();scene.add(box);
+box.add(mesh(new THREE.BoxGeometry(W,t,D),mKraft));
+const sideMats=[mKraft,mKraft,mKraft,mKraft,mPrint,mPrint];
+function wall(name,pivot,size,isSide){const g=new THREE.Group();g.position.copy(pivot);const m=mesh(new THREE.BoxGeometry(...size),isSide?[mKraft,mKraft,mKraft,mKraft,mKraft,mKraft]:mKraft);m.position.y=H/2;g.add(m);box.add(g);return g;}
+const wF=wall('f',new THREE.Vector3(0,0,D/2),[W,H,t]);
+const wB=wall('b',new THREE.Vector3(0,0,-D/2),[W,H,t]);
+const wL=new THREE.Group();wL.position.set(-W/2,0,0);{const m=mesh(new THREE.BoxGeometry(t,H,D),[mPrint,mKraft,mKraft,mKraft,mKraft,mKraft]);m.position.y=H/2;m.material=[mKraft,mKraft,mKraft,mKraft,mKraft,mKraft];wL.add(m);}box.add(wL);
+const wR=new THREE.Group();wR.position.set(W/2,0,0);{const m=mesh(new THREE.BoxGeometry(t,H,D),mKraft);m.position.y=H/2;wR.add(m);}box.add(wR);
+/* printed logo panels on the outside of the side walls */
+const printPanel=(parent,x,ry)=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(D*.92,H*.6),new THREE.MeshStandardMaterial({map:printTex,roughness:.92,transparent:false}));p.position.set(x,H/2,0);p.rotation.y=ry;parent.add(p);};
+printPanel(wL,-t/2-0.002,-Math.PI/2);printPanel(wR,t/2+0.002,Math.PI/2);
+/* flaps, hinged on the top edge of each wall */
+function flap(parent,size,offset,axis){const g=new THREE.Group();g.position.y=H;const m=mesh(new THREE.BoxGeometry(...size),mKraft);m.position.copy(offset);g.add(m);parent.add(g);g.userData.axis=axis;return g;}
+const fF=flap(wF,[W,t,D/2],new THREE.Vector3(0,t,-D/4),'x');
+const fB=flap(wB,[W,t,D/2],new THREE.Vector3(0,t,D/4),'x');
+const fL=flap(wL,[t,t,D],new THREE.Vector3(W/4,0,0),'z');fL.children[0].geometry=new THREE.BoxGeometry(W/2,t,D);
+const fR=flap(wR,[t,t,D],new THREE.Vector3(-W/4,0,0),'z');fR.children[0].geometry=new THREE.BoxGeometry(W/2,t,D);
+/* label on the front wall */
+const label=new THREE.Mesh(new THREE.PlaneGeometry(1.05,0.68),mLabel);label.position.set(0.25,H*0.48,t/2+0.003);wF.add(label);
+/* tape: top strip + two side drops, attached to the box */
+const tapeTop=mesh(new THREE.BoxGeometry(1,0.01,0.36).translate(0.5,0,0),mTape);tapeTop.position.set(-W/2-0.03,H+t*2.2,0);box.add(tapeTop);
+const dropGeo=new THREE.BoxGeometry(0.01,0.5,0.36).translate(0,-0.25,0);
+const tapeL=mesh(dropGeo,mTape);tapeL.position.set(-W/2-0.03,H+t*2.2,0);box.add(tapeL);
+const tapeR=mesh(dropGeo,mTape);tapeR.position.set(W/2+0.03,H+t*2.2,0);box.add(tapeR);
+
+/* gift that drops in */
+const gift=new THREE.Group();
+gift.add(mesh(new THREE.BoxGeometry(0.8,0.6,0.8),mCream));
+gift.add(mesh(new THREE.BoxGeometry(0.82,0.62,0.14),mLime));gift.add(mesh(new THREE.BoxGeometry(0.14,0.62,0.82),mLime));
+const bow=mesh(new THREE.TorusGeometry(0.12,0.04,12,24),mLime);bow.position.y=0.34;bow.rotation.x=Math.PI/2;gift.add(bow);
+scene.add(gift);
+
+/* service point platform + pin */
+const plat=new THREE.Group();
+plat.add(mesh(new THREE.CylinderGeometry(2,2.1,0.25,64),mLime));
+const ring=mesh(new THREE.CylinderGeometry(2.12,2.12,0.06,64),mDark);ring.position.y=-0.1;plat.add(ring);
+plat.position.y=-0.125;scene.add(plat);
+const pin=new THREE.Group();
+const head=mesh(new THREE.SphereGeometry(0.34,32,24),mDark);head.position.y=0.62;pin.add(head);
+const tip=mesh(new THREE.ConeGeometry(0.3,0.62,32),mDark);tip.rotation.x=Math.PI;tip.position.y=0.31;pin.add(tip);
+const dot=mesh(new THREE.SphereGeometry(0.13,24,16),mLime);dot.position.set(0,0.64,0.24);pin.add(dot);
+scene.add(pin);
+
+/* ---------- timeline ---------- */
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const seg=(p,a,b)=>clamp((p-a)/(b-a));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+const bounce=x=>{const n=7.5625,d=2.75;if(x<1/d)return n*x*x;if(x<2/d)return n*(x-=1.5/d)*x+.75;if(x<2.5/d)return n*(x-=2.25/d)*x+.9375;return n*(x-=2.625/d)*x+.984375;};
+const lerp=(a,b,k)=>a+(b-a)*k;
+const deg=Math.PI/180;
+
+function pose(p,time){
+  // 1 — fold the flat sheet into a box
+  const fold=ease(seg(p,0.06,0.24));
+  wF.rotation.x=lerp(90*deg,0,fold);wB.rotation.x=lerp(-90*deg,0,fold);
+  wL.rotation.z=lerp(90*deg,0,fold);wR.rotation.z=lerp(-90*deg,0,fold);
+  // flaps: flat (90, in line with the wall) → open (205) → closed (0)
+  const sideClose=ease(seg(p,0.40,0.46)), fbClose=ease(seg(p,0.45,0.51));
+  const openA=lerp(90,205,fold)*deg;
+  fL.rotation.z=lerp(openA,0,sideClose);fR.rotation.z=-lerp(openA,0,sideClose);
+  fF.rotation.x=lerp(openA,0,fbClose);fB.rotation.x=-lerp(openA,0,fbClose);
+  // 2 — gift floats in, then drops
+  const gIn=back(seg(p,0.14,0.24)), gDrop=ease(seg(p,0.31,0.39));
+  gift.visible=p>0.13&&p<0.47;
+  gift.scale.setScalar(Math.max(0.001,gIn));
+  const hover=H+1.25+Math.sin(time*2)*0.08*(1-gDrop);
+  gift.position.set(box.position.x,lerp(hover,0.33,gDrop),0);
+  gift.rotation.y=time*0.6*(1-gDrop)+box.rotation.y*gDrop;
+  // tape and label
+  const tp=ease(seg(p,0.52,0.58)), td=ease(seg(p,0.58,0.62));
+  tapeTop.visible=tp>0;tapeTop.scale.x=Math.max(0.001,tp*(W+0.06));
+  tapeL.visible=tapeR.visible=td>0;tapeL.scale.y=tapeR.scale.y=Math.max(0.001,td);
+  const lb=back(seg(p,0.62,0.68));label.visible=lb>0.01;label.scale.setScalar(Math.max(0.001,lb));
+  // 3 — platform rises, box hops onto it, pin drops
+  const pl=back(seg(p,0.70,0.78));plat.visible=pl>0.01;plat.scale.set(Math.max(.001,pl),Math.max(.001,pl),Math.max(.001,pl));
+  const hop=seg(p,0.74,0.82);
+  box.position.y=Math.sin(hop*Math.PI)*0.8;
+  const pd=seg(p,0.80,0.90);pin.visible=pd>0;
+  pin.position.set(box.position.x,lerp(7,H+0.55,bounce(pd))+(pd>=1?Math.sin(time*2.2)*0.08:0),0);
+  pin.rotation.y=time*1.2;
+  // whole box turns slowly through the story
+  box.rotation.y=lerp(-0.75,-0.28,ease(p))+Math.sin(time*0.5)*0.06;
+  box.rotation.x=lerp(0.0,0.05,fold);
+}
+
+/* ---------- layout, scroll and loop ---------- */
+let wide=true;
+function resize(){
+  const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;
+  wide=w>900;
+  cam.fov=wide?32:42;
+  cam.position.set(0,wide?5.2:6.4,wide?11.5:14.5);cam.lookAt(0,0.7,0);
+  if(wide)cam.setViewOffset(w,h,-w*0.2,0,w,h);else cam.setViewOffset(w,h,0,h*0.1,w,h);
+  cam.updateProjectionMatrix();
+}
+addEventListener('resize',resize);resize();
+let target=0,cur=0;
+const steps=[...document.querySelectorAll('#prog div')];
+function onScroll(){const max=document.documentElement.scrollHeight-innerHeight-document.querySelector('footer').offsetHeight;target=clamp(scrollY/Math.max(1,max));}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clock=new THREE.Clock();
+function frame(){
+  cur=reduce?target:cur+(target-cur)*0.08;
+  const time=reduce?0:clock.getElapsedTime();
+  pose(cur,time);
+  steps.forEach((s,i)=>s.classList.toggle('on',(i===0&&cur<0.3)||(i===1&&cur>=0.3&&cur<0.69)||(i===2&&cur>=0.69)));
+  R.render(scene,cam);
+  requestAnimationFrame(frame);
+}
+frame();
+document.getElementById('load').classList.add('done');
+window.__setProgress=p=>{target=cur=p;};
+}
+</script>
+</body>
+</html>
